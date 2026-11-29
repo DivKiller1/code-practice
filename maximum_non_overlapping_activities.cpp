@@ -2,9 +2,9 @@
 // Difficulty: Medium
 // Topic: greedy
 //
-// Description: Given N activities with start and end times, select the maximum number of activities that can be performed by a single person without overlapping.
-// Example Input: 6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9
-// Example Output: 4
+// Description: Given a list of activities with their start and end times, find the maximum number of activities that can be performed without any overlapping.
+// Example Input: 4 1 3 2 4 3 5 0 6
+// Example Output: 2
 
 #include <iostream>
 #include <vector>
@@ -17,12 +17,9 @@ struct Activity {
     int end;
 };
 
-// Greedy strategy: Sort activities by their end times in ascending order.
-bool compareActivities(const Activity& a, const Activity& b) {
-    if (a.end != b.end) {
-        return a.end < b.end;
-    }
-    return a.start < b.start;
+// Comparator function to sort activities according to their finish time
+bool activityCompare(const Activity &a1, const Activity &a2) {
+    return a1.end < a2.end;
 }
 
 int main() {
@@ -30,10 +27,7 @@ int main() {
     cin.tie(NULL);
 
     int n;
-    if (!(cin >> n) || n <= 0) {
-        cout << 0 << "\n";
-        return 0;
-    }
+    if (!(cin >> n)) return 0;
 
     vector<Activity> activities(n);
     for (int i = 0; i < n; i++) {
@@ -41,12 +35,12 @@ int main() {
     }
 
     // Sort activities based on finish time
-    sort(activities.begin(), activities.end(), compareActivities);
+    sort(activities.begin(), activities.end(), activityCompare);
 
     int count = 0;
     int last_end_time = -1;
 
-    // Greedily pick the first activity that starts after or at the end of the previously chosen activity
+    // Greedily select the next activity that starts after or when the last selected activity ends
     for (int i = 0; i < n; i++) {
         if (activities[i].start >= last_end_time) {
             count++;
