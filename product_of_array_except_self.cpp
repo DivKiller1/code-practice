@@ -2,11 +2,13 @@
 // Difficulty: Medium
 // Topic: arrays
 //
-// Description: Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].
-// Example Input: 4 \n 1 2 3 4
+// Description: Given an array of integers, return an array output such that output[i] is equal to the product of all elements of nums except nums[i], calculated without using division.
+// Example Input: 4\n1 2 3 4
 // Example Output: 24 12 8 6
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+
 using namespace std;
 
 int main() {
@@ -18,27 +20,30 @@ int main() {
         return 0;
     }
 
-    vector<long long> nums(n);
+    vector<int> nums(n);
     for (int i = 0; i < n; i++) {
         cin >> nums[i];
     }
 
-    vector<long long> result(n, 1);
+    vector<int> result(n, 1);
 
-    long long prefixProduct = 1;
+    int prefix = 1;
     for (int i = 0; i < n; i++) {
-        result[i] = prefixProduct;
-        prefixProduct *= nums[i];
+        result[i] = prefix;
+        prefix *= nums[i];
     }
 
-    long long suffixProduct = 1;
+    int suffix = 1;
     for (int i = n - 1; i >= 0; i--) {
-        result[i] *= suffixProduct;
-        suffixProduct *= nums[i];
+        result[i] *= suffix;
+        suffix *= nums[i];
     }
 
     for (int i = 0; i < n; i++) {
-        cout << result[i] << (i == n - 1 ? "" : " ");
+        cout << result[i];
+        if (i < n - 1) {
+            cout << " ";
+        }
     }
     cout << "\n";
 
