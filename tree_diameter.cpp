@@ -2,18 +2,15 @@
 // Difficulty: Medium
 // Topic: trees
 //
-// Description: Given an unweighted, undirected tree with N nodes and N-1 edges, calculate the diameter of the tree, which is the length of the longest path between any pair of nodes.
-// Example Input: 5 1 2 1 3 2 4 2 5
+// Description: Given an undirected tree with N nodes and N-1 edges, calculate the diameter
+// of the tree, defined as the number of edges in the longest simple path between any two nodes.
+// Example Input: 5 \n 1 2 \n 1 3 \n 2 4 \n 2 5
 // Example Output: 3
 
-#include <iostream>
-#include <vector>
-#include <queue>
-#include <utility>
-
+#include <bits/stdc++.h>
 using namespace std;
 
-// Function to perform BFS and return the farthest node and its distance from the start node
+// Function to perform BFS and return {farthest_node, max_distance}
 pair<int, int> bfs(int start_node, int n, const vector<vector<int>>& adj) {
     vector<int> dist(n + 1, -1);
     queue<int> q;
@@ -49,7 +46,10 @@ int main() {
     cin.tie(NULL);
 
     int n;
-    if (!(cin >> n) || n <= 0) {
+    if (!(cin >> n)) return 0;
+
+    if (n <= 1) {
+        cout << 0 << "\n";
         return 0;
     }
 
@@ -58,21 +58,4 @@ int main() {
         int u, v;
         cin >> u >> v;
         adj[u].push_back(v);
-        adj[v].push_back(u);
-    }
-
-    if (n == 1) {
-        cout << 0 << "\n";
-        return 0;
-    }
-
-    // Step 1: Find the farthest node from an arbitrary node (node 1)
-    pair<int, int> p1 = bfs(1, n, adj);
-
-    // Step 2: Find the farthest node from p1.first to determine the diameter
-    pair<int, int> p2 = bfs(p1.first, n, adj);
-
-    cout << p2.second << "\n";
-
-    return 0;
-}
+        adj[v].push_back
