@@ -2,17 +2,16 @@
 // Difficulty: Medium
 // Topic: arrays
 //
-// Description: Given an array of integers, find the contiguous subarray with the largest sum and print its sum.
+// Description: Given an array of integers, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum.
 // Example Input: 9 -2 1 -3 4 -1 2 1 -5 4
 // Example Output: 6
 
-#include <iostream>
-#include <vector>
-#include <algorithm>
-
+#include <bits/stdc++.h>
 using namespace std;
 
 int maxSubArray(const vector<int>& nums) {
+    if (nums.empty()) return 0;
+    
     int max_so_far = nums[0];
     int curr_max = nums[0];
     
