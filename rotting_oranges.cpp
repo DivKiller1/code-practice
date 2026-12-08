@@ -2,11 +2,14 @@
 // Difficulty: Medium
 // Topic: queue
 //
-// Description: Given a grid of fresh (1), rotten (2), and empty (0) cells, determine the minimum time elapsed until no fresh orange remains using BFS with a queue. Return -1 if impossible.
-// Example Input: 3 3\n2 1 1\n1 1 0\n0 1 1
+// Description: Given a 2D grid containing empty cells (0), fresh oranges (1), and rotten oranges (2), return the minimum minutes needed for all fresh oranges to rot using BFS. Return -1 if impossible.
+// Example Input: 3 3 2 1 1 1 1 0 0 1 1
 // Example Output: 4
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <queue>
+
 using namespace std;
 
 int main() {
@@ -20,12 +23,12 @@ int main() {
     queue<pair<int, int>> q;
     int freshCount = 0;
 
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            cin >> grid[i][j];
-            if (grid[i][j] == 2) {
-                q.push({i, j});
-            } else if (grid[i][j] == 1) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            cin >> grid[r][c];
+            if (grid[r][c] == 2) {
+                q.push({r, c});
+            } else if (grid[r][c] == 1) {
                 freshCount++;
             }
         }
@@ -37,23 +40,42 @@ int main() {
     }
 
     int minutes = 0;
-    int dr[] = {-1, 1, 0, 0};
-    int dc[] = {0, 0, -1, 1};
+    vector<pair<int, int>> directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
     while (!q.empty() && freshCount > 0) {
         int sz = q.size();
-        minutes++;
+        bool rottedAny = false;
 
-        for (int i = 0; i < sz; i++) {
-            pair<int, int> curr = q.front();
+        for (int i = 0; i < sz; ++i) {
+            auto curr = q.front();
             q.pop();
 
             int r = curr.first;
             int c = curr.second;
 
-            for (int d = 0; d < 4; d++) {
-                int nr = r + dr[d];
-                int nc = c + dc[d];
+            for (auto dir : directions) {
+                int nr = r + dir.first;
+                int nc = c + dir.second;
 
                 if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {
-                    grid[
+                    grid[nr][nc] = 2;
+                    freshCount--;
+                    q.push({nr, nc});
+                    rottedAny = true;
+                }
+            }
+        }
+
+        if (rottedAny) {
+            minutes++;
+        }
+    }
+
+    if (freshCount == 0) {
+        cout << minutes << "\n";
+    } else {
+        cout << -1 << "\n";
+    }
+
+    return 0;
+}
