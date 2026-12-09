@@ -2,27 +2,27 @@
 // Difficulty: Medium
 // Topic: binary search
 //
-// Description: Given an array of package weights and an integer days, find the minimum weight capacity of a ship that will allow all packages to be shipped within days days in the given order.
-// Example Input: n = 5, days = 3, weights = [1, 2, 3, 4, 5]
-// Example Output: 6
+// Description: Given an array of package weights and an integer days, find the minimum ship capacity required to convey all packages within the given days in order.
+// Example Input: weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5
+// Example Output: 15
 
 #include <iostream>
 #include <vector>
-#include <algorithm>
 #include <numeric>
+#include <algorithm>
 
 using namespace std;
 
-bool canShipWithinDays(const vector<int>& weights, int days, int capacity) {
-    int current_weight = 0;
+bool canShip(const vector<int>& weights, int days, int capacity) {
+    int current_load = 0;
     int required_days = 1;
 
-    for (int weight : weights) {
-        if (current_weight + weight > capacity) {
+    for (int w : weights) {
+        if (current_load + w > capacity) {
             required_days++;
-            current_weight = weight;
+            current_load = w;
         } else {
-            current_weight += weight;
+            current_load += w;
         }
     }
 
@@ -41,7 +41,7 @@ int shipWithinDays(const vector<int>& weights, int days) {
     int result = high;
     while (low <= high) {
         int mid = low + (high - low) / 2;
-        if (canShipWithinDays(weights, days, mid)) {
+        if (canShip(weights, days, mid)) {
             result = mid;
             high = mid - 1;
         } else {
@@ -62,9 +62,12 @@ int main() {
     }
 
     vector<int> weights(n);
-    for (int i = 0; i < n; ++i) {
+    for (int i = 0; i < n; i++) {
         cin >> weights[i];
     }
 
-    int min_capacity = shipWithinDays(weights, days);
-    cout << min_capacity << endl;
+    int ans = shipWithinDays(weights, days);
+    cout << ans << "\n";
+
+    return 0;
+}

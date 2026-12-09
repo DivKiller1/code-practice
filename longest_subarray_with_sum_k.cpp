@@ -2,9 +2,9 @@
 // Difficulty: Medium
 // Topic: hashmaps
 //
-// Description: Given an array of N integers and a target sum K, find the length of the longest contiguous subarray whose sum equals K.
-// Example Input: 6 15\n10 5 2 7 1 9
-// Example Output: 4
+// Description: Given an array of integers nums and a target sum k, return the length of the longest contiguous subarray that sums to k.
+// Example Input: 6 5\n1 2 3 1 1 1
+// Example Output: 3
 
 #include <iostream>
 #include <vector>
@@ -14,41 +14,4 @@
 using namespace std;
 
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-
-    int n;
-    long long k;
-    if (!(cin >> n >> k)) {
-        return 0;
-    }
-
-    vector<long long> arr(n);
-    for (int i = 0; i < n; ++i) {
-        cin >> arr[i];
-    }
-
-    unordered_map<long long, int> prefix_map;
-    long long current_sum = 0;
-    int max_length = 0;
-
-    for (int i = 0; i < n; ++i) {
-        current_sum += arr[i];
-
-        if (current_sum == k) {
-            max_length = i + 1;
-        }
-
-        if (prefix_map.find(current_sum - k) != prefix_map.end()) {
-            max_length = max(max_length, i - prefix_map[current_sum - k]);
-        }
-
-        if (prefix_map.find(current_sum) == prefix_map.end()) {
-            prefix_map[current_sum] = i;
-        }
-    }
-
-    cout << max_length << "\n";
-
-    return 0;
-}
+    ios_
