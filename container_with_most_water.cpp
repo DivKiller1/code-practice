@@ -2,8 +2,8 @@
 // Difficulty: Medium
 // Topic: two pointers
 //
-// Description: Given an array of non-negative integers representing vertical line heights, find two lines that together with the x-axis form a container containing the most water. Return the maximum area of water that can be stored.
-// Example Input: 9 1 8 6 2 5 4 8 3 7
+// Description: Given an array of n non-negative integers representing line heights, find two lines that together with the x-axis form a container holding the maximum amount of water.
+// Example Input: 9 line heights: 1 8 6 2 5 4 8 3 7
 // Example Output: 49
 
 #include <iostream>
@@ -28,14 +28,14 @@ int main() {
 
     int left = 0;
     int right = n - 1;
-    long long max_area = 0;
+    int max_water = 0;
 
     while (left < right) {
-        long long current_height = min(height[left], height[right]);
-        long long current_width = right - left;
-        long long current_area = current_height * current_width;
+        int current_width = right - left;
+        int current_height = min(height[left], height[right]);
+        int current_area = current_width * current_height;
 
-        max_area = max(max_area, current_area);
+        max_water = max(max_water, current_area);
 
         if (height[left] < height[right]) {
             left++;
@@ -44,7 +44,7 @@ int main() {
         }
     }
 
-    cout << max_area << "\n";
+    cout << max_water << "\n";
 
     return 0;
 }
