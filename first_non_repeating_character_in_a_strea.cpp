@@ -2,14 +2,15 @@
 // Difficulty: Medium
 // Topic: queue
 //
-// Description: Given a string representing a stream of lowercase characters, find the first non-repeating character after processing each input character. Print '#' if no non-repeating character exists at that point.
-// Example Input: aabccxb
-// Example Output: a#bbbbx
+// Description: Given a stream of characters, find the first non-repeating character at each step. If no such character exists, output '#'.
+// Example Input: a a b c
+// Example Output: a # b b
 
 #include <iostream>
-#include <string>
 #include <queue>
 #include <vector>
+#include <unordered_map>
+#include <string>
 
 using namespace std;
 
@@ -17,31 +18,34 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    string stream;
-    if (!(cin >> stream)) {
+    string input;
+    if (!(cin >> input)) {
         return 0;
     }
 
-    vector<int> freq(26, 0);
+    unordered_map<char, int> charCount;
     queue<char> q;
-    string result = "";
+    vector<char> result;
 
-    for (char ch : stream) {
-        freq[ch - 'a']++;
+    for (char ch : input) {
+        charCount[ch]++;
         q.push(ch);
 
-        while (!q.empty() && freq[q.front() - 'a'] > 1) {
+        while (!q.empty() && charCount[q.front()] > 1) {
             q.pop();
         }
 
         if (q.empty()) {
-            result += '#';
+            result.push_back('#');
         } else {
-            result += q.front();
+            result.push_back(q.front());
         }
     }
 
-    cout << result << "\n";
+    for (size_t i = 0; i < result.size(); i++) {
+        cout << result[i] << (i == result.size() - 1 ? "" : " ");
+    }
+    cout << "\n";
 
     return 0;
 }
